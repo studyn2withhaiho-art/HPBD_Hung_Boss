@@ -1075,75 +1075,64 @@
         const iPause = document.getElementById('iconPause');
 
         let isPlaying = false;
-        let isUnlocked = false; // Biến kiểm tra đã mở khóa cho iOS chưa
 
-        function setPlaying(p) {
-          isPlaying = p;
-          iPlay.style.display = p ? 'none' : '';
-          iPause.style.display = p ? '' : 'none';
-          btn.classList.toggle('playing', p);
-        }
-
+        // Hàm hiển thị thông báo
         function showNote(msg) {
           note.textContent = msg;
           note.classList.add('show');
-          setTimeout(() => note.classList.remove('show'), 2500);
+          setTimeout(() => note.classList.remove('show'), 2000);
         }
 
-        // Hàm phát nhạc chính
-        function togglePlay() {
+        function setUI(playing) {
+          isPlaying = playing;
+          iPlay.style.display = playing ? 'none' : '';
+          iPause.style.display = playing ? '' : 'none';
+          btn.classList.toggle('playing', playing);
+        }
+
+        // HÀM QUAN TRỌNG NHẤT CHO iOS
+        function handlePlay() {
           if (audio.paused) {
-            audio.play()
-              .then(() => {
-                setPlaying(true);
+            // Bước 1: Load lại để đảm bảo stream được khởi tạo (fix lỗi 206 Range)
+            if (audio.readyState === 0) {
+              audio.load();
+            }
+
+            // Bước 2: Gọi play() trực tiếp trong scope của click
+            const playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+              playPromise.then(() => {
+                setUI(true);
                 showNote('Đang phát nhạc 🎶');
-              })
-              .catch(err => {
-                console.error("Lỗi phát nhạc:", err);
-                showNote('Không thể phát nhạc 😢');
+              }).catch(error => {
+                console.error("iOS Blocked:", error);
+                // Nếu vẫn lỗi, có thể do Low Power Mode
+                showNote('Lỗi: Hãy tắt Chế độ tiết kiệm pin');
               });
+            }
           } else {
             audio.pause();
-            setPlaying(false);
+            setUI(false);
             showNote('Đã tắt nhạc');
           }
         }
 
-        // 1. Xử lý sự kiện Click vào nút
+        // Gắn sự kiện trực tiếp vào Button (không dùng qua trung gian)
         btn.addEventListener('click', function (e) {
           e.preventDefault();
-          togglePlay();
-        });
+          handlePlay();
+        }, false);
 
-        // 2. "Mở khóa" Audio cho iOS ngay khi người dùng chạm vào bất kỳ đâu
-        // Đây là thủ thuật quan trọng nhất cho Safari
-        function unlockAudio() {
-          if (isUnlocked) return;
-
-          // Phát thử một đoạn cực ngắn hoặc chỉ cần gọi play/pause
+        // Cố gắng "lách" luật bằng touchstart nếu user chạm vào màn hình
+        const unlockByTouch = () => {
           audio.play().then(() => {
-            audio.pause(); // Phát rồi dừng ngay để "đánh lừa" iOS là đã có tương tác
-            isUnlocked = true;
-            console.log("Audio Unlocked for iOS");
-          }).catch(e => console.log("Chờ tương tác..."));
+            audio.pause(); // Mở khóa thành công rồi dừng ngay
+            document.removeEventListener('touchstart', unlockByTouch);
+          }).catch(() => { });
+        };
+        document.addEventListener('touchstart', unlockByTouch, { once: true });
 
-          // Sau khi mở khóa xong thì xóa sự kiện này đi để tránh tốn tài nguyên
-          document.removeEventListener('touchstart', unlockAudio);
-          document.removeEventListener('click', unlockAudio);
-        }
-
-        document.addEventListener('touchstart', unlockAudio, { passive: true });
-        document.addEventListener('click', unlockAudio, { passive: true });
-
-        // 3. Cố gắng autoplay (cho Android/PC)
-        window.addEventListener('load', () => {
-          // Thử phát ngay, nếu fail thì hiện thông báo
-          audio.play().then(() => {
-            setPlaying(true);
-          }).catch(() => {
-            showNote('Nhấn 🎵 để bật nhạc');
-          });
-        });
       })();
   </script>
 </body>
