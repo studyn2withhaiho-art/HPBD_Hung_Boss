@@ -1068,34 +1068,70 @@
        AUDIO
     ───────────────────────────────────────── */
     (function () {
-      const audio = document.getElementById('bgAudio');
-      const btn = document.getElementById('musicBtn');
-      const note = document.getElementById('musicNote');
-      const iPlay = document.getElementById('iconPlay');
-      const iPause = document.getElementById('iconPause');
-      let noteTimer;
+        const audio = document.getElementById('bgAudio');
+        const btn = document.getElementById('musicBtn');
+        const note = document.getElementById('musicNote');
+        const iPlay = document.getElementById('iconPlay');
+        const iPause = document.getElementById('iconPause');
+        let noteTimer, unlocked = false;
 
-      function showNote(msg) {
-        note.textContent = msg; note.classList.add('show');
-        clearTimeout(noteTimer);
-        noteTimer = setTimeout(() => note.classList.remove('show'), 11000);
-      }
-      function setPlaying(p) {
-        iPlay.style.display = p ? 'none' : '';
-        iPause.style.display = p ? '' : 'none';
-        btn.classList.toggle('playing', p);
-      }
-      btn.addEventListener('click', () => {
-        if (audio.paused) { audio.play().then(() => { setPlaying(true); showNote('Đang phát nhạc 🎶'); }); }
-        else { audio.pause(); setPlaying(false); showNote('Đã tắt nhạc'); }
-      });
-      function tryAutoplay() { audio.play().then(() => setPlaying(true)).catch(() => { }); }
-      audio.play().then(() => setPlaying(true)).catch(() => {
-        showNote('Nhấn để bật nhạc 🎵');
-        document.addEventListener('touchstart', tryAutoplay, { once: true });
-        document.addEventListener('click', tryAutoplay, { once: true });
-      });
-    })();
+        function showNote(msg) {
+          note.textContent = msg;
+          note.classList.add('show');
+          clearTimeout(noteTimer);
+          noteTimer = setTimeout(() => note.classList.remove('show'), 2500);
+        }
+
+        function setPlaying(p) {
+          iPlay.style.display = p ? 'none' : '';
+          iPause.style.display = p ? '' : 'none';
+          btn.classList.toggle('playing', p);
+        }
+
+        /* iOS yêu cầu gọi audio.play() ĐỒNG BỘ trong chính event handler,
+           không qua Promise chain hay setTimeout */
+        function unlockAndPlay() {
+          if (unlocked) return;
+          unlocked = true;
+          /* Gọi play() thẳng — synchronous trong gesture */
+          const p = audio.play();
+          if (p !== undefined) {
+            p.then(() => setPlaying(true)).catch(() => setPlaying(false));
+          } else {
+            setPlaying(true); /* iOS cũ trả về undefined */
+          }
+        }
+
+        /* Button bật/tắt */
+        btn.addEventListener('click', function () {
+          if (audio.paused) {
+            unlocked = false; /* reset để unlock lại */
+            unlockAndPlay();
+            showNote('Đang phát nhạc 🎶');
+          } else {
+            audio.pause();
+            setPlaying(false);
+            showNote('Đã tắt nhạc');
+          }
+        });
+
+        /* Thử autoplay khi user chạm màn hình lần đầu (Android/Desktop) */
+        function firstTouch() {
+          unlockAndPlay();
+          document.removeEventListener('touchstart', firstTouch);
+          document.removeEventListener('click', firstTouch);
+        }
+
+        /* Thử autoplay ngay (Desktop Chrome/Firefox cho phép) */
+        audio.play()
+          .then(() => { unlocked = true; setPlaying(true); })
+          .catch(() => {
+            showNote('Nhấn để bật nhạc 🎵');
+            /* Lần chạm đầu tiên bất kỳ đâu sẽ unlock */
+            document.addEventListener('touchstart', firstTouch, { passive: true });
+            document.addEventListener('click', firstTouch);
+          });
+      })();
   </script>
 </body>
 
