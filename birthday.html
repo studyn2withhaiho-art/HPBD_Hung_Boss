@@ -796,7 +796,7 @@
     </div>
   </div>
 
-  <audio id="bgAudio" loop preload="auto">
+  <audio id="bgAudio" loop preload="auto" preload>
     <source src="audio/nhac.mp3" type="audio/mpeg">
   </audio>
 
@@ -1073,16 +1073,9 @@
         const note = document.getElementById('musicNote');
         const iPlay = document.getElementById('iconPlay');
         const iPause = document.getElementById('iconPause');
-        let noteTimer;
-        let isPlaying = false;
-        let audioReady = false;
 
-        function showNote(msg) {
-          note.textContent = msg;
-          note.classList.add('show');
-          clearTimeout(noteTimer);
-          noteTimer = setTimeout(() => note.classList.remove('show'), 2500);
-        }
+        let isPlaying = false;
+        let isUnlocked = false; // Biến kiểm tra đã mở khóa cho iOS chưa
 
         function setPlaying(p) {
           isPlaying = p;
@@ -1091,67 +1084,66 @@
           btn.classList.toggle('playing', p);
         }
 
-        /* Bước 1: Chuẩn bị audio (iOS cần load() trước trong gesture) */
-        function prepareAudio() {
-          if (audioReady) return;
-          audio.load(); /* Quan trọng với iOS */
-          audioReady = true;
+        function showNote(msg) {
+          note.textContent = msg;
+          note.classList.add('show');
+          setTimeout(() => note.classList.remove('show'), 2500);
         }
 
-        /* Bước 2: Play — gọi đồng bộ trong chính event handler */
-        function playAudio() {
-          /* iOS: phải gọi play() synchronous, không wrap trong Promise/setTimeout */
-          const promise = audio.play();
-          if (promise !== undefined) {
-            promise
+        // Hàm phát nhạc chính
+        function togglePlay() {
+          if (audio.paused) {
+            audio.play()
               .then(() => {
                 setPlaying(true);
                 showNote('Đang phát nhạc 🎶');
               })
-              .catch((err) => {
-                console.warn('play() failed:', err);
-                setPlaying(false);
+              .catch(err => {
+                console.error("Lỗi phát nhạc:", err);
                 showNote('Không thể phát nhạc 😢');
               });
-          } else {
-            /* iOS Safari cũ trả undefined — coi như thành công */
-            setPlaying(true);
-            showNote('Đang phát nhạc 🎶');
-          }
-        }
-
-        /* Button click — xử lý ĐỒNG BỘ, không async */
-        btn.addEventListener('click', function (e) {
-          e.stopPropagation();
-
-          if (!isPlaying) {
-            prepareAudio(); /* load() trong gesture */
-            playAudio();    /* play() trong gesture */
           } else {
             audio.pause();
             setPlaying(false);
             showNote('Đã tắt nhạc');
           }
+        }
+
+        // 1. Xử lý sự kiện Click vào nút
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          togglePlay();
         });
 
-        /* Autoplay cho Desktop/Android (iOS sẽ fail, không sao) */
-        window.addEventListener('load', function () {
-          audio.play()
-            .then(() => { setPlaying(true); })
-            .catch(() => {
-              /* iOS/Android blocked — hiện hint cho user */
-              setTimeout(() => showNote('Nhấn 🎵 để bật nhạc'), 800);
-            });
+        // 2. "Mở khóa" Audio cho iOS ngay khi người dùng chạm vào bất kỳ đâu
+        // Đây là thủ thuật quan trọng nhất cho Safari
+        function unlockAudio() {
+          if (isUnlocked) return;
+
+          // Phát thử một đoạn cực ngắn hoặc chỉ cần gọi play/pause
+          audio.play().then(() => {
+            audio.pause(); // Phát rồi dừng ngay để "đánh lừa" iOS là đã có tương tác
+            isUnlocked = true;
+            console.log("Audio Unlocked for iOS");
+          }).catch(e => console.log("Chờ tương tác..."));
+
+          // Sau khi mở khóa xong thì xóa sự kiện này đi để tránh tốn tài nguyên
+          document.removeEventListener('touchstart', unlockAudio);
+          document.removeEventListener('click', unlockAudio);
+        }
+
+        document.addEventListener('touchstart', unlockAudio, { passive: true });
+        document.addEventListener('click', unlockAudio, { passive: true });
+
+        // 3. Cố gắng autoplay (cho Android/PC)
+        window.addEventListener('load', () => {
+          // Thử phát ngay, nếu fail thì hiện thông báo
+          audio.play().then(() => {
+            setPlaying(true);
+          }).catch(() => {
+            showNote('Nhấn 🎵 để bật nhạc');
+          });
         });
-
-        /* Fallback: Android touchstart unlock */
-        document.addEventListener('touchstart', function onFirstTouch() {
-          if (!isPlaying && audio.paused) {
-            prepareAudio();
-          }
-          document.removeEventListener('touchstart', onFirstTouch);
-        }, { passive: true, once: true });
-
       })();
   </script>
 </body>
