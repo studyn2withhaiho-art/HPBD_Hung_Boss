@@ -1073,66 +1073,64 @@
         const note = document.getElementById('musicNote');
         const iPlay = document.getElementById('iconPlay');
         const iPause = document.getElementById('iconPause');
+        let noteTimer, unlocked = false;
 
-        let isPlaying = false;
-
-        // Hàm hiển thị thông báo
         function showNote(msg) {
           note.textContent = msg;
           note.classList.add('show');
-          setTimeout(() => note.classList.remove('show'), 2000);
+          clearTimeout(noteTimer);
+          noteTimer = setTimeout(() => note.classList.remove('show'), 2500);
         }
 
-        function setUI(playing) {
-          isPlaying = playing;
-          iPlay.style.display = playing ? 'none' : '';
-          iPause.style.display = playing ? '' : 'none';
-          btn.classList.toggle('playing', playing);
+        function setPlaying(p) {
+          iPlay.style.display = p ? 'none' : '';
+          iPause.style.display = p ? '' : 'none';
+          btn.classList.toggle('playing', p);
         }
 
-        // HÀM QUAN TRỌNG NHẤT CHO iOS
-        function handlePlay() {
-          if (audio.paused) {
-            // Bước 1: Load lại để đảm bảo stream được khởi tạo (fix lỗi 206 Range)
-            if (audio.readyState === 0) {
-              audio.load();
-            }
-
-            // Bước 2: Gọi play() trực tiếp trong scope của click
-            const playPromise = audio.play();
-
-            if (playPromise !== undefined) {
-              playPromise.then(() => {
-                setUI(true);
-                showNote('Đang phát nhạc 🎶');
-              }).catch(error => {
-                console.error("iOS Blocked:", error);
-                // Nếu vẫn lỗi, có thể do Low Power Mode
-                showNote('Lỗi: Hãy tắt Chế độ tiết kiệm pin');
-              });
-            }
+        /* iOS yêu cầu gọi audio.play() ĐỒNG BỘ trong chính event handler,
+           không qua Promise chain hay setTimeout */
+        function unlockAndPlay() {
+          if (unlocked) return;
+          unlocked = true;
+          /* Gọi play() thẳng — synchronous trong gesture */
+          const p = audio.play();
+          if (p !== undefined) {
+            p.then(() => setPlaying(true)).catch(() => setPlaying(false));
           } else {
-            audio.pause();
-            setUI(false);
-            showNote('Đã tắt nhạc');
+            setPlaying(true); /* iOS cũ trả về undefined */
           }
         }
 
-        // Gắn sự kiện trực tiếp vào Button (không dùng qua trung gian)
-        btn.addEventListener('click', function (e) {
-          e.preventDefault();
-          handlePlay();
-        }, false);
+        /* Button bật/tắt */
+        btn.addEventListener('click', function () {
+          if (audio.paused) {
+            unlocked = false; /* reset để unlock lại */
+            unlockAndPlay();
+            showNote('Đang phát nhạc 🎶');
+          } else {
+            audio.pause();
+            setPlaying(false);
+            showNote('Đã tắt nhạc');
+          }
+        });
 
-        // Cố gắng "lách" luật bằng touchstart nếu user chạm vào màn hình
-        const unlockByTouch = () => {
-          audio.play().then(() => {
-            audio.pause(); // Mở khóa thành công rồi dừng ngay
-            document.removeEventListener('touchstart', unlockByTouch);
-          }).catch(() => { });
-        };
-        document.addEventListener('touchstart', unlockByTouch, { once: true });
+        /* Thử autoplay khi user chạm màn hình lần đầu (Android/Desktop) */
+        function firstTouch() {
+          unlockAndPlay();
+          document.removeEventListener('touchstart', firstTouch);
+          document.removeEventListener('click', firstTouch);
+        }
 
+        /* Thử autoplay ngay (Desktop Chrome/Firefox cho phép) */
+        audio.play()
+          .then(() => { unlocked = true; setPlaying(true); })
+          .catch(() => {
+            showNote('Nhấn để bật nhạc 🎵');
+            /* Lần chạm đầu tiên bất kỳ đâu sẽ unlock */
+            document.addEventListener('touchstart', firstTouch, { passive: true });
+            document.addEventListener('click', firstTouch);
+          });
       })();
   </script>
 </body>
