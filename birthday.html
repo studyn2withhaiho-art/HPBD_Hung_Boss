@@ -82,162 +82,127 @@
       margin-bottom: 40px;
     }
 
-    /* HỘP QUÀ */
+    /* ========== NÂNG CẤP HỘP QUÀ PREMIUM ========== */
     .gift-box {
       position: relative;
-      width: 260px;
-      height: 260px;
-      margin: 0 auto 40px;
+      width: 220px;
+      height: 200px;
+      margin: 50px auto;
       cursor: pointer;
+      perspective: 1000px;
       transition: transform 0.3s ease;
     }
 
-    .gift-box:active {
-      transform: scale(0.95);
+    /* Hiệu ứng rung rinh mời gọi */
+    .gift-box:hover {
+      animation: shake 0.5s infinite;
     }
 
-    /* Nắp hộp */
+    @keyframes shake {
+      0% { transform: rotate(0); }
+      25% { transform: rotate(3deg); }
+      50% { transform: rotate(-3deg); }
+      75% { transform: rotate(1deg); }
+      100% { transform: rotate(0); }
+    }
+
+    /* Thân hộp quà - Hiệu ứng 3D nhẹ */
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 160px;
+      background: linear-gradient(135deg, #bdc3c7 0%, #2c3e50 100%); /* Màu mặc định nếu không có gradient dưới */
+      background: linear-gradient(145deg, #d00000, #800000);
+      border-radius: 0 0 15px 15px;
+      box-shadow: inset -10px -10px 20px rgba(0,0,0,0.3), 0 15px 40px rgba(0,0,0,0.5);
+      z-index: 1;
+    }
+
+    /* Nắp hộp quà */
     .gift-lid {
       position: absolute;
-      top: -40px;
-      left: 0;
-      width: 100%;
-      height: 70px;
-      background: linear-gradient(145deg, #e85d04, #dc2f02);
-      border-radius: 16px 16px 8px 8px;
+      top: -20px;
+      left: -5%;
+      width: 110%;
+      height: 50px;
+      background: linear-gradient(145deg, #e60000, #a00000);
+      border-radius: 10px;
+      z-index: 5;
+      transition: all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+      transform-origin: bottom right;
+    }
+
+    /* Dây ruy băng dọc thân */
+    .gift-ribbon-vertical {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 100%;
+      background: linear-gradient(to right, #ffd700, #f9a825, #ffd700);
       z-index: 2;
-      transition: transform 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
-      transform-origin: bottom center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      box-shadow: 2px 0 5px rgba(0,0,0,0.2);
     }
 
     /* Dây ruy băng ngang nắp */
-    .gift-lid::before {
+    .gift-lid::after {
       content: '';
       position: absolute;
       top: 50%;
       left: 0;
-      width: 100%;
-      height: 12px;
-      background: #ffb703;
       transform: translateY(-50%);
+      width: 100%;
+      height: 15px;
+      background: linear-gradient(to bottom, #ffd700, #f9a825, #ffd700);
     }
 
-    /* Nút nơ ở giữa nắp */
+    /* Nơ quà nghệ thuật hơn */
     .gift-bow {
       position: absolute;
-      top: -12px;
+      top: -35px;
       left: 50%;
       transform: translateX(-50%);
-      width: 48px;
-      height: 48px;
-      background: #ffb703;
-      border-radius: 50%;
-      z-index: 3;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      width: 60px;
+      height: 60px;
+      z-index: 10;
     }
 
-    .gift-bow::before,
-    .gift-bow::after {
-      content: '';
+    .gift-bow::before, .gift-bow::after {
+      content: "";
       position: absolute;
-      width: 32px;
-      height: 28px;
-      background: #ffb703;
-      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-      top: 10px;
-    }
-
-    .gift-bow::before {
-      left: -20px;
-      transform: rotate(-30deg);
+      width: 45px;
+      height: 45px;
+      border: 10px solid #ffd700;
+      border-radius: 50% 50% 0 50%;
+      transform: rotate(45deg);
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
     }
 
     .gift-bow::after {
-      right: -20px;
-      transform: rotate(30deg);
+      transform: rotate(225deg);
+      left: 15px;
     }
 
-    /* Thân hộp */
-    .gift-body {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(145deg, #f48c06, #e85d04);
-      border-radius: 20px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-      overflow: hidden;
-    }
-
-    /* Dây ruy băng dọc */
-    .gift-ribbon {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: 24px;
-      height: 100%;
-      background: #ffb703;
-      transform: translateX(-50%);
-      z-index: 1;
-    }
-
-    .gift-ribbon::before,
-    .gift-ribbon::after {
+    /* Hiệu ứng hào quang phía sau hộp quà */
+    .gift-container::before {
       content: '';
       position: absolute;
-      width: 100%;
-      height: 24px;
-      background: #ffb703;
+      top: 55%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.2) 0%, transparent 70%);
+      z-index: -1;
+      animation: pulseGlow 2s infinite;
     }
 
-    .gift-ribbon::before {
-      top: 0;
-    }
-
-    .gift-ribbon::after {
-      bottom: 0;
-    }
-
-    /* Hiệu ứng ánh sáng trên hộp */
-    .gift-shine {
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
-      opacity: 0;
-      transition: opacity 0.5s;
-      pointer-events: none;
-    }
-
-    .gift-box:hover .gift-shine {
-      opacity: 0.3;
-    }
-
-    /* Chữ mở quà */
-    .gift-hint {
-      font-size: 16px;
-      color: rgba(255, 255, 255, 0.7);
-      margin-top: 20px;
-      letter-spacing: 1px;
-      animation: pulse 1.5s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-
-      0%,
-      100% {
-        opacity: 0.5;
-        transform: scale(1);
-      }
-
-      50% {
-        opacity: 1;
-        transform: scale(1.05);
-      }
+    @keyframes pulseGlow {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+      50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
     }
 
     /* Hiệu ứng bong bóng bay khi mở quà */
@@ -941,7 +906,7 @@
   <!-- MÀN HÌNH MỞ QUÀ -->
   <div class="gift-overlay" id="giftOverlay">
     <div class="gift-container">
-      <div class="gift-title"> Mời Sếp mở quà ạ 🎉</div>
+      <div class="gift-title"> Surprise! Đã đến giờ khui quà rồi Sếp ơi 🥳</div>
       <div class="gift-sub">Chạm vào hộp quà để mở nhé!</div>
 
       <div class="gift-box" id="giftBox">
@@ -949,7 +914,7 @@
           <div class="gift-bow"></div>
         </div>
         <div class="gift-body">
-          <div class="gift-ribbon"></div>
+          <div class="gift-ribbon-vertical"></div>
           <div class="gift-shine"></div>
         </div>
       </div>
@@ -1086,8 +1051,9 @@
         if (isOpened) return;
         isOpened = true;
 
-        // Hiệu ứng mở nắp hộp
-        giftLid.style.transform = 'translateY(-120px) rotateX(-40deg)';
+        // Nắp hộp bay lên và xoay nghiêng sang một bên
+        giftLid.style.transform = 'translate(100px, -250px) rotate(45deg) scale(0.8)';
+        giftLid.style.opacity = '0'; // Dần biến mất khi bay
 
         // Tạo hiệu ứng bong bóng bay
         for (let i = 0; i < 30; i++) {
