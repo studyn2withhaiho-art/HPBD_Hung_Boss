@@ -19,14 +19,267 @@
     html,
     body {
       font-family: 'Be Vietnam Pro', sans-serif;
-      /* FIX 1 ▸ Navy đậm nam tính, bỏ tím */
       background: #0d1117;
       color: #fff;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* CONFETTI */
+    /* ========== MÀN HÌNH MỞ QUÀ ========== */
+    .gift-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0a0f1a 0%, #0d1f3c 100%);
+      z-index: 20000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    .gift-overlay.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .gift-container {
+      text-align: center;
+      padding: 20px;
+      animation: fadeInScale 0.8s ease;
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .gift-title {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ffd700, #f9a825, #ff8f00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    .gift-sub {
+      position: relative;
+      top: -14px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 40px;
+    }
+
+    /* HỘP QUÀ */
+    .gift-box {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      margin: 0 auto 40px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .gift-box:active {
+      transform: scale(0.95);
+    }
+
+    /* Nắp hộp */
+    .gift-lid {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      background: linear-gradient(145deg, #e85d04, #dc2f02);
+      border-radius: 16px 16px 8px 8px;
+      z-index: 2;
+      transition: transform 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+      transform-origin: bottom center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Dây ruy băng ngang nắp */
+    .gift-lid::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 12px;
+      background: #ffb703;
+      transform: translateY(-50%);
+    }
+
+    /* Nút nơ ở giữa nắp */
+    .gift-bow {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 48px;
+      background: #ffb703;
+      border-radius: 50%;
+      z-index: 3;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      content: '';
+      position: absolute;
+      width: 32px;
+      height: 28px;
+      background: #ffb703;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      top: 10px;
+    }
+
+    .gift-bow::before {
+      left: -20px;
+      transform: rotate(-30deg);
+    }
+
+    .gift-bow::after {
+      right: -20px;
+      transform: rotate(30deg);
+    }
+
+    /* Thân hộp */
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #f48c06, #e85d04);
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+
+    /* Dây ruy băng dọc */
+    .gift-ribbon {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 24px;
+      height: 100%;
+      background: #ffb703;
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+
+    .gift-ribbon::before,
+    .gift-ribbon::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 24px;
+      background: #ffb703;
+    }
+
+    .gift-ribbon::before {
+      top: 0;
+    }
+
+    .gift-ribbon::after {
+      bottom: 0;
+    }
+
+    /* Hiệu ứng ánh sáng trên hộp */
+    .gift-shine {
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.5s;
+      pointer-events: none;
+    }
+
+    .gift-box:hover .gift-shine {
+      opacity: 0.3;
+    }
+
+    /* Chữ mở quà */
+    .gift-hint {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 20px;
+      letter-spacing: 1px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 0.5;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+    }
+
+    /* Hiệu ứng bong bóng bay khi mở quà */
+    .balloon {
+      position: fixed;
+      bottom: -100px;
+      pointer-events: none;
+      z-index: 19999;
+      animation: balloonFloat 6s ease-out forwards;
+    }
+
+    @keyframes balloonFloat {
+      0% {
+        bottom: -100px;
+        opacity: 1;
+        transform: rotate(0deg);
+      }
+
+      70% {
+        opacity: 1;
+      }
+
+      100% {
+        bottom: 120%;
+        opacity: 0;
+        transform: rotate(20deg);
+      }
+    }
+
+    /* Nội dung chính - ẩn ban đầu */
+    .main-content {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1s ease;
+    }
+
+    .main-content.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ========== PHẦN CSS CŨ (giữ nguyên) ========== */
     .confetti-container {
       position: fixed;
       top: 0;
@@ -56,11 +309,9 @@
       }
     }
 
-    /* HEADER */
     .header {
       padding: 20px 14px 14px;
       background: linear-gradient(180deg, #0d1f3c 0%, #0d1117 100%);
-      /* FIX 1 */
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
@@ -99,7 +350,6 @@
       height: 70px;
       border-radius: 50%;
       background: linear-gradient(135deg, #3b82f6, #6366f1, #8b5cf6);
-      /* FIX 1: xanh/indigo */
       padding: 2.5px;
       flex-shrink: 0;
       transition: transform 0.15s;
@@ -118,7 +368,6 @@
       height: 100%;
       border-radius: 50%;
       background: #1a2744;
-      /* FIX 1 */
       border: 2.5px solid #0d1117;
       display: flex;
       align-items: center;
@@ -137,7 +386,6 @@
       text-overflow: ellipsis;
     }
 
-    /* STORY MODAL */
     .story-modal {
       display: none;
       position: fixed;
@@ -264,7 +512,6 @@
       font-weight: 500;
     }
 
-    /* FIX 3 ▸ z-index đủ cao để nhận click trái/phải */
     .story-nav-zone {
       position: absolute;
       top: 0;
@@ -282,18 +529,14 @@
       right: 0;
     }
 
-    /* MAIN BODY */
     .main-body {
       padding: 22px 14px;
       background: #0d1117;
     }
 
-    /* FIX 1 */
-
     .wish-card {
       border-radius: 22px;
       background: linear-gradient(145deg, #111827, #0d1f3c);
-      /* FIX 1 */
       border: 1px solid rgba(255, 255, 255, 0.09);
       padding: 22px 16px 20px;
       position: relative;
@@ -313,7 +556,6 @@
       height: 200px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(59, 130, 246, 0.18), transparent 70%);
-      /* FIX 1 */
       pointer-events: none;
     }
 
@@ -325,7 +567,6 @@
       height: 160px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(99, 102, 241, 0.14), transparent 70%);
-      /* FIX 1 */
       pointer-events: none;
     }
 
@@ -393,7 +634,6 @@
       text-align: center;
     }
 
-    /* ── HIGHLIGHT LỜI CHÚC ── */
     .wish-message {
       font-size: 15.5px;
       line-height: 2;
@@ -401,52 +641,45 @@
       text-align: justify;
     }
 
-    /* Số tuổi nổi bật */
     .wh-num {
-    font-size: 2em;
-    font-weight: 700;
-    background: linear-gradient(90deg, #ffd700, #f9a825);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+      font-size: 2em;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ffd700, #f9a825);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    /* Từ vàng gold — cột mốc, điều tuyệt vời */
     .wh-gold {
       color: #f9a825;
       font-weight: 600;
       text-shadow: 0 0 12px rgba(249, 168, 37, 0.35);
     }
 
-    /* Từ xanh — vững vàng, tin tưởng */
     .wh-blue {
       color: #60a5fa;
       font-weight: 600;
       text-shadow: 0 0 12px rgba(96, 165, 250, 0.3);
     }
 
-    /* Từ hồng — cảm ơn, hạnh phúc */
     .wh-pink {
       color: #f472b6;
       font-weight: 600;
       text-shadow: 0 0 12px rgba(244, 114, 182, 0.3);
     }
 
-    /* Từ cam lửa — nhiệt huyết, rực rỡ */
     .wh-fire {
       color: #fb923c;
       font-weight: 600;
       text-shadow: 0 0 12px rgba(251, 146, 60, 0.35);
     }
 
-    /* Từ xanh lá — tiếng cười, trải nghiệm */
     .wh-green {
       color: #4ade80;
       font-weight: 600;
       text-shadow: 0 0 12px rgba(74, 222, 128, 0.25);
     }
 
-    /* Từ trích dẫn vui — gánh, kiếp nạn */
     .wh-quote {
       color: rgba(255, 255, 255, 0.95);
       font-style: italic;
@@ -456,12 +689,12 @@
     @keyframes fadeInUp {
       from {
         opacity: 0;
-        transform: translateY(20px)
+        transform: translateY(20px);
       }
 
       to {
         opacity: 1;
-        transform: translateY(0)
+        transform: translateY(0);
       }
     }
 
@@ -490,22 +723,20 @@
 
       0%,
       100% {
-        transform: translateY(0)
+        transform: translateY(0);
       }
 
       50% {
-        transform: translateY(-9px)
+        transform: translateY(-9px);
       }
     }
 
-    /* FOOTER */
     .footer {
       background: linear-gradient(180deg, #0d1117, #0d1f3c);
       padding: 22px 14px 40px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    /* FIX 1 */
     .footer-title {
       font-size: 11px;
       color: rgba(255, 255, 255, 0.4);
@@ -533,7 +764,6 @@
     .slide-inner {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(59, 130, 246, 0.2);
-      /* FIX 1: border xanh nhẹ */
       border-radius: 18px;
       padding: 22px 18px;
       min-height: 140px;
@@ -598,8 +828,6 @@
       background: #3b82f6;
     }
 
-    /* FIX 1 */
-
     .slide-arrows {
       display: flex;
       justify-content: center;
@@ -627,7 +855,6 @@
       background: rgba(255, 255, 255, 0.18);
     }
 
-    /* MUSIC BTN */
     .music-btn {
       position: fixed;
       bottom: 24px;
@@ -637,7 +864,6 @@
       height: 48px;
       border-radius: 50%;
       background: linear-gradient(135deg, #3b82f6, #6366f1);
-      /* FIX 1 */
       border: none;
       cursor: pointer;
       display: flex;
@@ -712,195 +938,265 @@
 
 <body>
 
-  <div class="confetti-container" id="confettiBox"></div>
+  <!-- MÀN HÌNH MỞ QUÀ -->
+  <div class="gift-overlay" id="giftOverlay">
+    <div class="gift-container">
+      <div class="gift-title"> Mời Sếp mở quà ạ 🎉</div>
+      <div class="gift-sub">Chạm vào hộp quà để mở nhé!</div>
 
-  <!-- ===== HEADER: STORIES ===== -->
-  <div class="header">
-    <div class="header-label">Khoảnh khắc bên nhau</div>
-    <div class="stories-row" id="storiesRow"></div>
-  </div>
-
-  <!-- ===== BODY: LỜI CHÚC CHÍNH ===== -->
-  <div class="main-body">
-    <div class="wish-card">
-      <div class="wish-glow-1"></div>
-      <div class="wish-glow-2"></div>
-
-      <div class="photo-grid">
-        <div class="photo-frame p1"><img src="./img/familySepjpg.jpg" width="100%" /></div>
-        <div class="photo-frame p2"><img src="./img/thoiHoc12.jpg" width="100%" /></div>
-      </div>
-
-      <div class="wish-card-2">
-        <div class="wish-text">
-          <div class="wish-age-badge">✨ Milestones of 25</div>
-          <div class="wish-name">Chúc mừng sinh nhật Sếp !</div>
-          <p class="wish-message">
-            <span class="wh-num">25</span> tuổi rồi, cái ngưỡng cửa <span class="wh-gold">đẹp nhất của sự trưởng
-              thành</span>. Chúc Sếp tuổi mới luôn giữ được <span class="wh-fire">ngọn lửa nhiệt huyết</span>, sự <span
-              class="wh-blue">vững vàng và bản lĩnh</span> để gặt hái thêm thật nhiều <span class="wh-gold">cột mốc rực
-              rỡ</span> trên con đường mà Sếp đã chọn.
-            <br><br>
-            Em muốn gửi lời <span class="wh-pink">cảm ơn chân thành nhất</span> vì Sếp đã luôn <span class="wh-blue">tin
-              tưởng, nâng đỡ</span> và <span class="wh-quote">'gánh'</span> em vượt qua mọi <span class="wh-quote">'kiếp
-              nạn'</span> trong cuộc sống. Có một người bạn như Sếp chính là <span class="wh-gold">điều may mắn tuyệt
-              vời nhất</span> đối với em.
-            <br><br>
-            Tuổi 25 thật <span class="wh-fire">rực rỡ</span>, luôn <span class="wh-pink">hạnh phúc</span>, đầy ắp <span
-              class="wh-green">tiếng cười và những trải nghiệm đáng nhớ</span>. Luôn là <span class="wh-gold">nguồn cảm
-              hứng</span> cho em nhé! 🥂✨
-          </p>
+      <div class="gift-box" id="giftBox">
+        <div class="gift-lid" id="giftLid">
+          <div class="gift-bow"></div>
+        </div>
+        <div class="gift-body">
+          <div class="gift-ribbon"></div>
+          <div class="gift-shine"></div>
         </div>
       </div>
 
-      <div class="cake-row">
-        <span class="cake-emoji">🎂</span>
-        <span class="cake-emoji">🥳</span>
-        <span class="cake-emoji">🎉</span>
-      </div>
+      <div class="gift-hint">✨ Click vào hộp quà ✨</div>
     </div>
   </div>
 
-  <!-- ===== FOOTER: SLIDE LỜI CHÚC ===== -->
-  <div class="footer">
-    <div class="footer-title">Lời chúc từ bạn bè</div>
-    <div class="slide-wrapper">
-      <div class="slide-track" id="slideTrack"></div>
-      <div class="slide-dots" id="slideDots"></div>
-      <div class="slide-arrows">
-        <div class="arrow-btn" id="prevBtn">
-          <p style="position:relative;top:-2px;">←</p>
+  <!-- NỘI DUNG CHÍNH (ẨN BAN ĐẦU) -->
+  <div class="main-content" id="mainContent">
+    <div class="confetti-container" id="confettiBox"></div>
+
+    <div class="header">
+      <div class="header-label">Khoảnh khắc bên nhau</div>
+      <div class="stories-row" id="storiesRow"></div>
+    </div>
+
+    <div class="main-body">
+      <div class="wish-card">
+        <div class="wish-glow-1"></div>
+        <div class="wish-glow-2"></div>
+        <div class="photo-grid">
+          <div class="photo-frame p1"><img src="./img/familySepjpg.jpg" width="100%" /></div>
+          <div class="photo-frame p2"><img src="./img/thoiHoc12.jpg" width="100%" /></div>
         </div>
-        <div class="arrow-btn" id="nextBtn">
-          <p style="position:relative;top:-2px;">→</p>
+        <div class="wish-card-2">
+          <div class="wish-text">
+            <div class="wish-age-badge">✨ Milestones of 25</div>
+            <div class="wish-name">Chúc mừng sinh nhật Sếp !</div>
+            <p class="wish-message">
+              <span class="wh-num">25</span> tuổi rồi, cái ngưỡng cửa <span class="wh-gold">đẹp nhất của sự trưởng
+                thành</span>. Chúc Sếp tuổi mới luôn giữ được <span class="wh-fire">ngọn lửa nhiệt huyết</span>, sự
+              <span class="wh-blue">vững vàng và bản lĩnh</span> để gặt hái thêm thật nhiều <span class="wh-gold">cột
+                mốc rực rỡ</span> trên con đường mà Sếp đã chọn.
+              <br><br>
+              Em muốn gửi lời <span class="wh-pink">cảm ơn chân thành nhất</span> vì Sếp đã luôn <span
+                class="wh-blue">tin tưởng, nâng đỡ</span> và <span class="wh-quote">'gánh'</span> em vượt qua mọi <span
+                class="wh-quote">'kiếp nạn'</span> trong cuộc sống. Có một người bạn như Sếp chính là <span
+                class="wh-gold">điều may mắn tuyệt vời nhất</span> đối với em.
+              <br><br>
+              Tuổi 25 thật <span class="wh-fire">rực rỡ</span>, luôn <span class="wh-pink">hạnh phúc</span>, đầy ắp
+              <span class="wh-green">tiếng cười và những trải nghiệm đáng nhớ</span>. Luôn là <span
+                class="wh-gold">nguồn cảm hứng</span> cho em nhé! 🥂✨
+            </p>
+          </div>
+        </div>
+        <div class="cake-row">
+          <span class="cake-emoji">🎂</span>
+          <span class="cake-emoji">🥳</span>
+          <span class="cake-emoji">🎉</span>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- ===== STORY MODAL ===== -->
-  <div class="story-modal" id="storyModal">
-    <div class="story-progress-row" id="storyProgressRow"></div>
-    <div class="story-top-row">
-      <div class="story-avatar" id="modalAvatar"></div>
-      <div>
-        <div class="story-user-name" id="modalUserName"></div>
-        <div class="story-time-sub">Hôm nay</div>
+    <div class="footer">
+      <div class="footer-title">Lời chúc từ bạn bè</div>
+      <div class="slide-wrapper">
+        <div class="slide-track" id="slideTrack"></div>
+        <div class="slide-dots" id="slideDots"></div>
+        <div class="slide-arrows">
+          <div class="arrow-btn" id="prevBtn">
+            <p style="position:relative;top:-2px;">←</p>
+          </div>
+          <div class="arrow-btn" id="nextBtn">
+            <p style="position:relative;top:-2px;">→</p>
+          </div>
+        </div>
       </div>
-      <div class="story-close-btn" id="storyClose">&#x2715;</div>
     </div>
-    <div class="story-content-area">
-      <div class="story-nav-zone left" id="storyLeft"></div> <!-- FIX 3 -->
-      <div class="story-visual-wrap" id="storyVisual"></div>
-      <div class="story-nav-zone right" id="storyRight"></div> <!-- FIX 3 -->
+
+    <div class="story-modal" id="storyModal">
+      <div class="story-progress-row" id="storyProgressRow"></div>
+      <div class="story-top-row">
+        <div class="story-avatar" id="modalAvatar"></div>
+        <div>
+          <div class="story-user-name" id="modalUserName"></div>
+          <div class="story-time-sub">Hôm nay</div>
+        </div>
+        <div class="story-close-btn" id="storyClose">&#x2715;</div>
+      </div>
+      <div class="story-content-area">
+        <div class="story-nav-zone left" id="storyLeft"></div>
+        <div class="story-visual-wrap" id="storyVisual"></div>
+        <div class="story-nav-zone right" id="storyRight"></div>
+      </div>
     </div>
+
+    <audio id="bgAudio" loop preload="auto">
+      <source src="audio/nhac.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="music-note" id="musicNote">Nhấn để bật nhạc 🎵</div>
+    <button class="music-btn" id="musicBtn" title="Bật/tắt nhạc">
+      <svg id="iconPlay" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+      <svg id="iconPause" viewBox="0 0 24 24" style="display:none">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+      </svg>
+    </button>
   </div>
-
-  <audio id="bgAudio" loop preload="auto" preload>
-    <source src="audio/nhac.mp3" type="audio/mpeg">
-  </audio>
-
-  <div class="music-note" id="musicNote">Nhấn để bật nhạc 🎵</div>
-  <button class="music-btn" id="musicBtn" title="Bật/tắt nhạc">
-    <svg id="iconPlay" viewBox="0 0 24 24">
-      <path d="M8 5v14l11-7z" />
-    </svg>
-    <svg id="iconPause" viewBox="0 0 24 24" style="display:none">
-      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-    </svg>
-  </button>
 
   <script>
-    /* ─────────────────────────────────────────
-       DATA
-    ───────────────────────────────────────── */
-    const stories = [
-        {
-          label: "Tốt nghiệp",
-          emoji: "img/NhiBeu.jpg",
-          content: "./img/NhiBeu.jpg",
-          caption: "Ngày Sếp toy tốt nghiệp...",
-        },
-        {
-          label: "Tây Ninh Trip",
-          emoji: "img/TayNinhTrip.jpg",
-          content: "./img/TayNinhTrip.jpg",
-          caption: "Cái chuyến đó vui vl luôn 😂",
-        },
-        {
-          label: "Trọng's wedding",
-          emoji: "img/TrongmoiCuoi.jpg",
-          content: "./img/TrongmoiCuoi.jpg",
-          caption: "Phát súng cưới zợ đầu tiên !",
-        },
-        {
-          label: "Hội bạn thân",
-          emoji: "img/Trang_thinh.jpg",
-          content: "./img/Trang_thinh.jpg",
-          caption: "Hội thân nhất khu phố 🔥",
-        },
-        {
-          label: "Nhậu thoaii...",
-          emoji: "img/anONhaTrang1.jpg",
-          content: "./img/anONhaTrang1.jpg",
-          caption: "25 năm có 1 ngày thế này !",
-        },
-        {
-          label: "Thịnh hehe...",
-          emoji: "img/ThinhHung.jpg",
-          content: "./img/ThinhHung.jpg",
-          caption: "Thịnh mừng sinh nhật Sếp nha !",
-        },
-        {
-          label: "Sếp dự tốt nghiệp tui, hehe...",
-          emoji: "img/TotNghiepHai.jpg",
-          content: "./img/TotNghiepHai.jpg",
-          caption: "Sếp dự tốt nghiệp tui !",
-        },
-        {
-          label: "Trọng hihi...",
-          emoji: "img/TrongHung.jpg",
-          content: "./img/TrongHung.jpg",
-          caption: "Trọng mừng tốt nghiệp Sếp nèk 😊",
-        },
-        {
-          label: "Hải thả tym ...",
-          emoji: "img/Hai_Hung.jpg",
-          content: "./img/Hai_Hung.jpg",
-          caption: "Hải Hùng thả tym 😂",
-        },
-        {
-          label: "Ae tui đi Tây Nink nà ...",
-          emoji: "img/35743378057153248224.jpg",
-          content: "./img/35743378057153248224.jpg",
-          caption: "Checkin Tây Ninh 2025 📷",
-        },
-        {
-          label: "No caption...",
-          emoji: "img/35743378057153248221.jpg",
-          content: "./img/35743378057153248221.jpg",
-          caption: "Ánh mắt của kẻ chiến thắng 🤪",
-        },
-        {
-          label: "Sếp thả tym",
-          emoji: "img/HungThaTim.jpg",
-          content: "./img/HungThaTim.jpg",
-          caption: "Cái thời mà Sếp biết iu 💗",
-        },
-        {
-          label: "Family",
-          emoji: "img/familySepjpg.jpg",
-          content: "./img/familySepjpg.jpg",
-          caption: "Bame của Sếp 💗",
-        },
-        {
-          label: "Family",
-          emoji: "img/thoiHoc12.jpg",
-          content: "./img/thoiHoc12.jpg",
-          caption: "Thời niên thiếu 🤪",
-        },
-      ];
+    /* ========== MỞ QUÀ + BẮT NHẠC ========== */
+    (function initGift() {
+      const giftOverlay = document.getElementById('giftOverlay');
+      const giftBox = document.getElementById('giftBox');
+      const giftLid = document.getElementById('giftLid');
+      const mainContent = document.getElementById('mainContent');
+      const audio = document.getElementById('bgAudio');
+      const musicBtn = document.getElementById('musicBtn');
+      const iPlay = document.getElementById('iconPlay');
+      const iPause = document.getElementById('iconPause');
+      const note = document.getElementById('musicNote');
 
+      let isOpened = false;
+      let noteTimer;
+
+      function showNote(msg) {
+        note.textContent = msg;
+        note.classList.add('show');
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(() => note.classList.remove('show'), 2000);
+      }
+
+      function setPlaying(p) {
+        iPlay.style.display = p ? 'none' : '';
+        iPause.style.display = p ? '' : 'none';
+        musicBtn.classList.toggle('playing', p);
+      }
+
+      // Hàm mở quà
+      function openGift() {
+        if (isOpened) return;
+        isOpened = true;
+
+        // Hiệu ứng mở nắp hộp
+        giftLid.style.transform = 'translateY(-120px) rotateX(-40deg)';
+
+        // Tạo hiệu ứng bong bóng bay
+        for (let i = 0; i < 30; i++) {
+          createBalloon();
+        }
+
+        // Thêm confetti ngay khi mở quà
+        createConfettiOnOpen();
+
+        // Ẩn overlay sau 0.8s
+        setTimeout(() => {
+          giftOverlay.classList.add('hide');
+          mainContent.classList.add('show');
+
+          // BẮT ĐẦU PHÁT NHẠC NGAY SAU KHI MỞ QUÀ (QUAN TRỌNG CHO IOS)
+          // Vì đây là hành động click trực tiếp từ user, iOS sẽ cho phép
+          audio.play().then(() => {
+            setPlaying(true);
+            showNote('🎶 Chúc mừng sinh nhật! 🎶');
+          }).catch(() => {
+            // Nếu vẫn fail (hiếm khi xảy ra), để user bấm nút nhạc
+            showNote('🔊 Nhấn nút nhạc để bật nhạc');
+          });
+        }, 600);
+      }
+
+      // Tạo bong bóng bay
+      function createBalloon() {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        const emojis = ['🎈', '🎉', '🎁', '🎂', '🥳', '✨', '🎊', '💝', '🎀'];
+        const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+        balloon.textContent = randomEmoji;
+        balloon.style.fontSize = (30 + Math.random() * 30) + 'px';
+        balloon.style.left = Math.random() * 100 + '%';
+        balloon.style.animationDuration = (4 + Math.random() * 3) + 's';
+        balloon.style.animationDelay = Math.random() * 1 + 's';
+        document.body.appendChild(balloon);
+
+        setTimeout(() => balloon.remove(), 7000);
+      }
+
+      // Tạo confetti khi mở quà
+      function createConfettiOnOpen() {
+        const colors = ['#f9a825', '#3b82f6', '#6366f1', '#10b981', '#f472b6', '#ff5722', '#00bcd4'];
+        for (let i = 0; i < 80; i++) {
+          const conf = document.createElement('div');
+          conf.style.position = 'fixed';
+          conf.style.left = Math.random() * 100 + '%';
+          conf.style.top = '50%';
+          conf.style.width = (6 + Math.random() * 10) + 'px';
+          conf.style.height = (6 + Math.random() * 10) + 'px';
+          conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+          conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+          conf.style.zIndex = '19999';
+          conf.style.pointerEvents = 'none';
+          conf.style.opacity = '0.9';
+          conf.style.animation = `confettiFall ${2 + Math.random() * 2}s ease-out forwards`;
+          document.body.appendChild(conf);
+          setTimeout(() => conf.remove(), 3000);
+        }
+      }
+
+      // Thêm animation confettiFall vào style nếu chưa có
+      if (!document.querySelector('#confettiFallStyle')) {
+        const style = document.createElement('style');
+        style.id = 'confettiFallStyle';
+        style.textContent = `
+          @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+          }
+        `;
+        document.head.appendChild(style);
+      }
+
+      // Bắt sự kiện click vào hộp quà
+      giftBox.addEventListener('click', openGift);
+
+      // MUSIC BUTTON (thêm xử lý sau khi vô trang)
+      musicBtn.addEventListener('click', function () {
+        if (audio.paused) {
+          audio.play().then(() => setPlaying(true));
+          showNote('Đang phát nhạc 🎶');
+        } else {
+          audio.pause();
+          setPlaying(false);
+          showNote('Đã tắt nhạc');
+        }
+      });
+    })();
+
+    /* ========== PHẦN CODE CŨ (Stories + Slides + Confetti nền) ========== */
+    const stories = [
+      { label: "Tốt nghiệp", emoji: "img/NhiBeu.jpg", content: "./img/NhiBeu.jpg", caption: "Ngày Sếp toy tốt nghiệp..." },
+      { label: "Tây Ninh Trip", emoji: "img/TayNinhTrip.jpg", content: "./img/TayNinhTrip.jpg", caption: "Cái chuyến đó vui vl luôn 😂" },
+      { label: "Trọng's wedding", emoji: "img/TrongmoiCuoi.jpg", content: "./img/TrongmoiCuoi.jpg", caption: "Phát súng cưới zợ đầu tiên !" },
+      { label: "Hội bạn thân", emoji: "img/Trang_thinh.jpg", content: "./img/Trang_thinh.jpg", caption: "Hội thân nhất khu phố 🔥" },
+      { label: "Nhậu thoaii...", emoji: "img/anONhaTrang1.jpg", content: "./img/anONhaTrang1.jpg", caption: "25 năm có 1 ngày thế này !" },
+      { label: "Thịnh hehe...", emoji: "img/ThinhHung.jpg", content: "./img/ThinhHung.jpg", caption: "Thịnh mừng sinh nhật Sếp nha !" },
+      { label: "Sếp dự tốt nghiệp tui", emoji: "img/TotNghiepHai.jpg", content: "./img/TotNghiepHai.jpg", caption: "Sếp dự tốt nghiệp tui !" },
+      { label: "Trọng hihi...", emoji: "img/TrongHung.jpg", content: "./img/TrongHung.jpg", caption: "Trọng mừng tốt nghiệp Sếp nèk 😊" },
+      { label: "Hải thả tym ...", emoji: "img/Hai_Hung.jpg", content: "./img/Hai_Hung.jpg", caption: "Hải Hùng thả tym 😂" },
+      { label: "Ae tui đi Tây Nink", emoji: "img/35743378057153248224.jpg", content: "./img/35743378057153248224.jpg", caption: "Checkin Tây Ninh 2025 📷" },
+      { label: "No caption...", emoji: "img/35743378057153248221.jpg", content: "./img/35743378057153248221.jpg", caption: "Ánh mắt của kẻ chiến thắng 🤪" },
+      { label: "Sếp thả tym", emoji: "img/HungThaTim.jpg", content: "./img/HungThaTim.jpg", caption: "Cái thời mà Sếp biết iu 💗" },
+      { label: "Family", emoji: "img/familySepjpg.jpg", content: "./img/familySepjpg.jpg", caption: "Bame của Sếp 💗" },
+      { label: "Family", emoji: "img/thoiHoc12.jpg", content: "./img/thoiHoc12.jpg", caption: "Thời niên thiếu 🤪" },
+    ];
 
     const wishes = [
       { msg: "Chúc Sếp Hùng tuổi 25 rực rỡ, luôn là người truyền cảm hứng và là điểm tựa vững chắc cho cả team nhé! 🎉✨", name: "Ngân", color: "#f472b6", initials: "N" },
@@ -912,11 +1208,10 @@
       { msg: "Tuổi 25 dù có bận rộn đến đâu cũng chúc Hùng luôn bình tâm, hạnh phúc và sức khỏe dẻo dai để cùng anh em chiến đấu tiếp nhé! 🧘‍♂️🍀", name: "Bình", color: "#14b8a6", initials: "B" },
     ];
 
-    /* ─────────────────────────────────────────
-       CONFETTI
-    ───────────────────────────────────────── */
-    (function () {
+    // Confetti nền
+    (function backgroundConfetti() {
       const box = document.getElementById('confettiBox');
+      if (!box) return;
       const colors = ['#f9a825', '#3b82f6', '#6366f1', '#10b981', '#f472b6', '#ff5722', '#00bcd4'];
       for (let i = 0; i < 35; i++) {
         const el = document.createElement('div');
@@ -927,21 +1222,17 @@
       }
     })();
 
-    /* ─────────────────────────────────────────
-       STORIES
-    ───────────────────────────────────────── */
     function isImgPath(v) {
       return v && (v.startsWith('http') || v.startsWith('img/') || v.startsWith('./') || /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(v));
     }
 
     (function buildStories() {
       const row = document.getElementById('storiesRow');
+      if (!row) return;
       stories.forEach((s, i) => {
         const item = document.createElement('div');
         item.className = 'story-item';
-        const avatarHtml = isImgPath(s.emoji)
-          ? `<img src="${s.emoji}" style="width:100%;height:100%;object-fit:cover;">`
-          : s.emoji;
+        const avatarHtml = isImgPath(s.emoji) ? `<img src="${s.emoji}" style="width:100%;height:100%;object-fit:cover;">` : s.emoji;
         item.innerHTML = `<div class="story-ring" id="ring-${i}"><div class="story-img-inner">${avatarHtml}</div></div><div class="story-label">${s.label}</div>`;
         item.addEventListener('click', () => openStory(i));
         row.appendChild(item);
@@ -960,30 +1251,17 @@
     function renderStory() {
       const s = stories[currentStory];
       const avatarEl = document.getElementById('modalAvatar');
-      avatarEl.innerHTML = isImgPath(s.emoji)
-        ? `<img src="${s.emoji}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
-        : s.emoji;
-
+      avatarEl.innerHTML = isImgPath(s.emoji) ? `<img src="${s.emoji}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : s.emoji;
       document.getElementById('modalUserName').textContent = s.label;
-
       const visual = document.getElementById('storyVisual');
       if (isImgPath(s.content)) {
         visual.style.cssText = 'width:100%;height:100%;background:#000;padding:0;gap:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;';
-        visual.innerHTML = `
-      <div id="storyBgBlur" style="position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(22px) brightness(0.35);transform:scale(1.15);z-index:0;"></div>
-      <img id="storyMainImg" src="${s.content}"
-        style="position:relative;z-index:1;width:100%;height:100%;object-fit:contain;animation:popIn 0.35s ease;display:block;"
-        onload="(function(img){
-          var bg = document.getElementById('storyBgBlur');
-          if(bg) bg.style.backgroundImage='url('+img.src+')';
-        })(this)">
-      <div style="position:absolute;bottom:0;left:0;right:0;padding:20px 18px 36px;background:linear-gradient(to top,rgba(0,0,0,0.82),transparent);font-size:16px;color:#fff;text-align:center;line-height:1.65;font-weight:500;z-index:3;">${s.caption}</div>`;
+        visual.innerHTML = `<div id="storyBgBlur" style="position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(22px) brightness(0.35);transform:scale(1.15);z-index:0;"></div><img id="storyMainImg" src="${s.content}" style="position:relative;z-index:1;width:100%;height:100%;object-fit:contain;animation:popIn 0.35s ease;display:block;" onload="(function(img){var bg=document.getElementById('storyBgBlur');if(bg) bg.style.backgroundImage='url('+img.src+')';})(this)"><div style="position:absolute;bottom:0;left:0;right:0;padding:20px 18px 36px;background:linear-gradient(to top,rgba(0,0,0,0.82),transparent);font-size:16px;color:#fff;text-align:center;line-height:1.65;font-weight:500;z-index:3;">${s.caption}</div>`;
       } else {
         visual.style.cssText = 'width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;padding:24px;';
         visual.style.background = s.bg || '#0d1f3c';
         visual.innerHTML = `<div class="story-big-emoji">${s.content}</div><div class="story-caption">${s.caption}</div>`;
       }
-
       document.getElementById('ring-' + currentStory)?.classList.add('seen');
       rebuildProgressBars();
     }
@@ -1003,38 +1281,29 @@
       clearInterval(progressInterval);
       storyProg = 0;
       progressInterval = setInterval(() => {
-        storyProg += 0.3; /* FIX 3 ▸ chậm hơn: ~10s/story thay vì 6s */
+        storyProg += 0.3;
         const fill = document.getElementById('activeFill');
         if (fill) fill.style.width = storyProg + '%';
         if (storyProg >= 100) { clearInterval(progressInterval); nextStory(); }
       }, 30);
     }
 
-    function nextStory() { currentStory < stories.length - 1 ? (currentStory++, renderStory(), startProgress()) : closeStory(); }
-    function prevStory() { currentStory > 0 ? (currentStory--, renderStory(), startProgress()) : null; } /* FIX 3 ▸ không làm gì nếu đã ở đầu */
+    function nextStory() { if (currentStory < stories.length - 1) { currentStory++; renderStory(); startProgress(); } else closeStory(); }
+    function prevStory() { if (currentStory > 0) { currentStory--; renderStory(); startProgress(); } }
     function closeStory() { clearInterval(progressInterval); document.getElementById('storyModal').classList.remove('open'); }
 
-    document.getElementById('storyClose').addEventListener('click', closeStory);
-    document.getElementById('storyLeft').addEventListener('click', prevStory);  /* FIX 3 ▸ bấm trái = lùi */
-    document.getElementById('storyRight').addEventListener('click', nextStory);  /* FIX 3 ▸ bấm phải = tới */
+    document.getElementById('storyClose')?.addEventListener('click', closeStory);
+    document.getElementById('storyLeft')?.addEventListener('click', prevStory);
+    document.getElementById('storyRight')?.addEventListener('click', nextStory);
 
-    /* ─────────────────────────────────────────
-       SLIDES
-    ───────────────────────────────────────── */
     (function buildSlides() {
       const track = document.getElementById('slideTrack');
       const dotsEl = document.getElementById('slideDots');
+      if (!track || !dotsEl) return;
       wishes.forEach((w, i) => {
         const card = document.createElement('div');
         card.className = 'slide-card';
-        card.innerHTML = `
-      <div class="slide-inner">
-        <div class="slide-quote">"${w.msg}"</div>
-        <div class="slide-author-row">
-          <div class="author-avatar" style="background:${w.color}22;color:${w.color};border:1px solid ${w.color}44;">${w.initials}</div>
-          <div class="author-name">${w.name}</div>
-        </div>
-      </div>`;
+        card.innerHTML = `<div class="slide-inner"><div class="slide-quote">"${w.msg}"</div><div class="slide-author-row"><div class="author-avatar" style="background:${w.color}22;color:${w.color};border:1px solid ${w.color}44;">${w.initials}</div><div class="author-name">${w.name}</div></div></div>`;
         track.appendChild(card);
         const dot = document.createElement('div');
         dot.className = 'dot' + (i === 0 ? ' active' : '');
@@ -1044,94 +1313,29 @@
     })();
 
     let curSlide = 0;
-    let autoSlide = setInterval(() => goSlide(curSlide + 1), 6000); /* FIX 2 ▸ 4500→7000ms */
+    let autoSlide = setInterval(() => goSlide(curSlide + 1), 6000);
 
     function goSlide(n) {
+      const track = document.getElementById('slideTrack');
+      const dots = document.querySelectorAll('.dot');
+      if (!track) return;
       curSlide = (n + wishes.length) % wishes.length;
-      document.getElementById('slideTrack').style.transform = `translateX(-${curSlide * 100}%)`;
-      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === curSlide));
+      track.style.transform = `translateX(-${curSlide * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === curSlide));
       clearInterval(autoSlide);
-      autoSlide = setInterval(() => goSlide(curSlide + 1), 6000); /* FIX 2 */
+      autoSlide = setInterval(() => goSlide(curSlide + 1), 6000);
     }
 
-    document.getElementById('prevBtn').addEventListener('click', () => goSlide(curSlide - 1));
-    document.getElementById('nextBtn').addEventListener('click', () => goSlide(curSlide + 1));
+    document.getElementById('prevBtn')?.addEventListener('click', () => goSlide(curSlide - 1));
+    document.getElementById('nextBtn')?.addEventListener('click', () => goSlide(curSlide + 1));
 
     let touchStartX = 0;
-    document.getElementById('slideTrack').addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-    document.getElementById('slideTrack').addEventListener('touchend', e => {
+    const slideTrack = document.getElementById('slideTrack');
+    slideTrack?.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    slideTrack?.addEventListener('touchend', e => {
       const dx = e.changedTouches[0].screenX - touchStartX;
       if (Math.abs(dx) > 40) goSlide(curSlide + (dx < 0 ? 1 : -1));
     }, { passive: true });
-
-    /* ─────────────────────────────────────────
-       AUDIO
-    ───────────────────────────────────────── */
-    (function () {
-        const audio = document.getElementById('bgAudio');
-        const btn = document.getElementById('musicBtn');
-        const note = document.getElementById('musicNote');
-        const iPlay = document.getElementById('iconPlay');
-        const iPause = document.getElementById('iconPause');
-        let noteTimer, unlocked = false;
-
-        function showNote(msg) {
-          note.textContent = msg;
-          note.classList.add('show');
-          clearTimeout(noteTimer);
-          noteTimer = setTimeout(() => note.classList.remove('show'), 2500);
-        }
-
-        function setPlaying(p) {
-          iPlay.style.display = p ? 'none' : '';
-          iPause.style.display = p ? '' : 'none';
-          btn.classList.toggle('playing', p);
-        }
-
-        /* iOS yêu cầu gọi audio.play() ĐỒNG BỘ trong chính event handler,
-           không qua Promise chain hay setTimeout */
-        function unlockAndPlay() {
-          if (unlocked) return;
-          unlocked = true;
-          /* Gọi play() thẳng — synchronous trong gesture */
-          const p = audio.play();
-          if (p !== undefined) {
-            p.then(() => setPlaying(true)).catch(() => setPlaying(false));
-          } else {
-            setPlaying(true); /* iOS cũ trả về undefined */
-          }
-        }
-
-        /* Button bật/tắt */
-        btn.addEventListener('click', function () {
-          if (audio.paused) {
-            unlocked = false; /* reset để unlock lại */
-            unlockAndPlay();
-            showNote('Đang phát nhạc 🎶');
-          } else {
-            audio.pause();
-            setPlaying(false);
-            showNote('Đã tắt nhạc');
-          }
-        });
-
-        /* Thử autoplay khi user chạm màn hình lần đầu (Android/Desktop) */
-        function firstTouch() {
-          unlockAndPlay();
-          document.removeEventListener('touchstart', firstTouch);
-          document.removeEventListener('click', firstTouch);
-        }
-
-        /* Thử autoplay ngay (Desktop Chrome/Firefox cho phép) */
-        audio.play()
-          .then(() => { unlocked = true; setPlaying(true); })
-          .catch(() => {
-            showNote('Nhấn để bật nhạc 🎵');
-            /* Lần chạm đầu tiên bất kỳ đâu sẽ unlock */
-            document.addEventListener('touchstart', firstTouch, { passive: true });
-            document.addEventListener('click', firstTouch);
-          });
-      })();
   </script>
 </body>
 
