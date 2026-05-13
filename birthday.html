@@ -73,6 +73,17 @@
       margin-bottom: 20px;
       letter-spacing: 2px;
     }
+    .title-img {
+      width: 45px;          /* Độ rộng của ảnh, cậu có thể chỉnh lại */
+      height: 45px;         /* Độ cao của ảnh */
+      object-fit: cover;    /* Giúp ảnh không bị móp khi resize */
+      vertical-align: middle; /* Giúp ảnh nằm ngay ngắn trên cùng dòng với chữ */
+      border-radius: 50%;   /* Làm ảnh bo tròn cho đẹp, nếu không thích thì xóa dòng này */
+      border: 2px solid #ffd700; /* Thêm viền vàng cho "sang" đúng chất Sếp */
+      margin-left: 8px;     /* Khoảng cách giữa chữ và ảnh */
+      display: inline-block;
+      animation: bounce 1.3s ease-in-out infinite; /* Cho ảnh nhảy tưng tưng như emoji cũ luôn */
+    }
 
     .gift-sub {
       position: relative;
@@ -906,7 +917,10 @@
   <!-- MÀN HÌNH MỞ QUÀ -->
   <div class="gift-overlay" id="giftOverlay">
     <div class="gift-container">
-      <div class="gift-title"> Surprise! Đã đến giờ khui quà rồi Sếp ơi 🥳</div>
+      <div class="gift-title">
+          Surprise! Đã đến giờ khui quà rồi Sếp ơi
+        <img src="./img/discover-svgrepo-com.svg" class="title-img" alt="boss-icon">
+      </div>
       <div class="gift-sub">Chạm vào hộp quà để mở nhé!</div>
 
       <div class="gift-box" id="giftBox">
